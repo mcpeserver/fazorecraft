@@ -1,0 +1,6 @@
+{
+  "name": "FazoreCraft",
+  "description": "Website komunitas Minecraft Bedrock Server premium untuk FazoreCraft dengan desain modern, minimalis, dan elegan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
