@@ -135,8 +135,8 @@ export default function Header({ devConfig }: HeaderProps) {
         id="header-nav"
         className={`fixed left-0 w-full z-40 transition-all duration-300 ${
           isScrolled
-            ? 'top-[38px] bg-white/80 backdrop-blur-md shadow-sm border-b border-border-custom/50'
-            : 'top-[38px] bg-transparent'
+            ? 'top-[38px] bg-white/95 backdrop-blur-md shadow-md border-b border-border-custom/50'
+            : 'top-[38px] bg-gradient-to-b from-black/50 via-black/20 to-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between">
@@ -145,7 +145,7 @@ export default function Header({ devConfig }: HeaderProps) {
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
             className="flex items-center space-x-2 cursor-pointer group"
           >
-            <span className="text-xl md:text-2xl font-bold tracking-tight text-primary font-heading relative">
+            <span className={`text-xl md:text-2xl font-bold tracking-tight font-heading relative transition-colors duration-300 ${isScrolled ? 'text-primary' : 'text-white'}`}>
               fazorecraft<span className="text-accent text-2xl md:text-3xl leading-none">.</span>
               <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full"></span>
             </span>
@@ -153,20 +153,38 @@ export default function Header({ devConfig }: HeaderProps) {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8">
-            <button onClick={() => scrollToSection('beranda')} className="text-sm font-medium text-text-custom/80 hover:text-primary hover:scale-105 transition-all cursor-pointer">Beranda</button>
-            <button onClick={() => scrollToSection('server-info')} className="text-sm font-medium text-text-custom/80 hover:text-primary hover:scale-105 transition-all cursor-pointer">Server</button>
-            <button onClick={() => scrollToSection('grub-chat')} className="text-sm font-medium text-text-custom/80 hover:text-primary hover:scale-105 transition-all cursor-pointer">Komunitas</button>
-            <button onClick={() => scrollToSection('download')} className="text-sm font-medium text-text-custom/80 hover:text-primary hover:scale-105 transition-all cursor-pointer">Download</button>
-            <button onClick={() => scrollToSection('vote')} className="text-sm font-medium text-text-custom/80 hover:text-primary hover:scale-105 transition-all cursor-pointer">Vote</button>
-            <button onClick={() => scrollToSection('rules')} className="text-sm font-medium text-text-custom/80 hover:text-primary hover:scale-105 transition-all cursor-pointer">Rules</button>
-            <button onClick={() => scrollToSection('kontak')} className="text-sm font-medium text-text-custom/80 hover:text-primary hover:scale-105 transition-all cursor-pointer">Kontak</button>
+            {[
+              { id: 'beranda', label: 'Beranda' },
+              { id: 'server-info', label: 'Server' },
+              { id: 'grub-chat', label: 'Komunitas' },
+              { id: 'download', label: 'Download' },
+              { id: 'vote', label: 'Vote' },
+              { id: 'rules', label: 'Rules' },
+              { id: 'kontak', label: 'Kontak' }
+            ].map((item) => (
+              <button 
+                key={item.id}
+                onClick={() => scrollToSection(item.id)} 
+                className={`text-sm font-semibold hover:scale-105 transition-all cursor-pointer ${
+                  isScrolled 
+                    ? 'text-text-custom/85 hover:text-primary' 
+                    : 'text-white/85 hover:text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
           </nav>
 
           {/* Action Button */}
           <div className="hidden lg:flex items-center space-x-4">
             <button
               onClick={() => scrollToSection('grub-chat')}
-              className="bg-primary hover:bg-secondary text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5"
+              className={`text-sm font-bold px-5 py-2.5 rounded-xl shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 ${
+                isScrolled
+                  ? 'bg-primary hover:bg-secondary text-white'
+                  : 'bg-accent hover:bg-accent-light text-white hover:shadow-accent/20'
+              }`}
             >
               Gabung Sekarang
             </button>
@@ -175,7 +193,11 @@ export default function Header({ devConfig }: HeaderProps) {
           {/* Mobile Menu Trigger */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl text-primary hover:bg-border-custom transition-colors"
+            className={`lg:hidden p-2 rounded-xl transition-all duration-300 ${
+              isScrolled 
+                ? 'text-primary hover:bg-border-custom' 
+                : 'text-white hover:bg-white/10'
+            }`}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
